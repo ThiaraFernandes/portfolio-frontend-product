@@ -1,41 +1,65 @@
-const skills = [
-  { category: "Linguagens", items: ["JavaScript", "TypeScript"] },
-  { category: "Front-End", items: ["React", "React Native", "Consumo de APIs REST"] },
-  { category: "Estilização", items: ["CSS3", "Bootstrap", "Styled Components", "StyleSheet"] },
-  { category: "Back-End & Dados", items: ["Supabase", "MongoDB"] },
-  { category: "Ferramentas de Dev", items: ["Git", "GitHub"] },
-  { category: "Produto & Metodologia Ágil", items: ["Jira", "Figma", "Miro", "Trello", "Notion", "Confluence"] },
+import { ClipboardList, Database, Monitor, Wrench } from "lucide-react";
+import Container from "@/components/base/Container";
+import SectionTitle from "@/components/base/SectionTitle";
+
+const skillGroups = [
+  {
+    title: "Front-end",
+    summary: "Construo interfaces web e mobile.",
+    items: ["React", "React Native", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Styled Components", "Bootstrap", "APIs REST"],
+    Icon: Monitor,
+  },
+  {
+    title: "Back-end & dados",
+    summary: "Cuido de login, dados e automações.",
+    items: ["Supabase", "PostgreSQL", "MongoDB", "Google Sheets"],
+    Icon: Database,
+  },
+  {
+    title: "Produto & requisitos",
+    summary: "Entendo o problema e desenho a solução.",
+    items: ["Levantamento de requisitos", "BRD", "Histórias de usuário", "BPMN", "Figma", "Usabilidade", "Scrum", "Kanban"],
+    Icon: ClipboardList,
+  },
+  {
+    title: "Ferramentas",
+    summary: "Organizo, versiono e documento o trabalho.",
+    items: ["Git", "GitHub", "Figma", "Vercel", "Jira", "Trello", "Miro", "Notion", "Confluence"],
+    Icon: Wrench,
+  },
 ];
 
-const SkillsSection = () => {
-  return (
-    <section id="habilidades" className="section-padding">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12">
-          Habilidades <span className="gradient-text">técnicas</span>
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skills.map((group) => (
-            <div key={group.category}>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-primary mb-3">
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 text-sm rounded-lg bg-secondary text-secondary-foreground"
-                  >
-                    {skill}
-                  </span>
-                ))}
+const SkillsSection = () => (
+  <section id="habilidades" className="py-section">
+    <Container>
+      <SectionTitle highlight="faço" className="mb-8">
+        O que eu
+      </SectionTitle>
+
+      <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
+        {skillGroups.map(({ title, summary, items, Icon }) => (
+          <li key={title} className="rounded-lg border border-border bg-card p-6 shadow-soft">
+            <div className="mb-4 flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                <Icon size={24} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-h3">{title}</h3>
+                <p className="text-muted-foreground">{summary}</p>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+            <ul className="flex flex-wrap gap-2">
+              {items.map((item) => (
+                <li key={item} className="rounded-md border border-border bg-background px-3 py-1.5 text-base">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+);
 
 export default SkillsSection;

@@ -22,3 +22,27 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Configurações locais de ferramentas
+.vercel
+.claude/
+coverage
+
+# Documentos internos (briefing, regras, sprint e prévias)
+CLAUDE.md
+docs/
+
+# Arquivo original do logo (o site usa as versões em SVG)
+public/logo-thicode.png
+
+# Currículos e anotações pessoais que não devem ir ao repositório
+*.docx
+*.psd
+*.ai

@@ -1,78 +1,80 @@
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
-import profileImg from "@/assets/profile.png";
+import { MapPin } from "lucide-react";
+import profileSmall from "@/assets/profile-384.webp";
+import profileLarge from "@/assets/profile-768.webp";
+import Button from "@/components/base/Button";
+import Container from "@/components/base/Container";
+import SocialLinks from "@/components/SocialLinks";
+import { resume } from "@/data/resume";
 
-const HeroSection = () => {
-  return (
-    <section className="section-padding min-h-[90vh] flex items-center">
-      <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center gap-12 md:gap-16">
-        <div className="flex-1 space-y-6">
-          <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
-            Olá, eu sou
-          </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-            Thiara <span className="gradient-text">Fernandes</span>
+const proofs = [
+  "+10 anos em TI",
+  "Sistemas em uso por clientes reais",
+  "Do levantamento de requisitos ao deploy",
+];
+
+const HeroSection = () => (
+  <section aria-labelledby="titulo-principal" className="py-section lg:py-24">
+    <Container className="grid items-center gap-12 lg:grid-cols-5 lg:gap-16">
+      <div className="space-y-6 lg:col-span-3">
+        <div className="space-y-3">
+          <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">Olá, eu sou</p>
+          <h1 id="titulo-principal" className="text-h1">
+            Thiara <span className="text-primary">Fernandes</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground font-light">
-            Desenvolvedora Front-End
-            <span className="text-primary mx-2">·</span>
-            Análise de Requisitos & UX
+          <p className="text-lg font-medium">
+            <span className="block">Analista de Requisitos e Sistemas</span>
+            <span className="block text-muted-foreground">Desenvolvedora Front-End</span>
           </p>
-          <p className="text-muted-foreground max-w-lg leading-relaxed">
-            Construo interfaces com React e React Native, mas meu foco vai além do código:
-            mapeio fluxos, levanto requisitos e transformo necessidades reais em soluções
-            usáveis — do entendimento do problema à entrega funcional.
-          </p>
-
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin size={16} />
-            <span>Itaperuna / RJ — Brasil</span>
-          </div>
-
-          <div className="flex items-center gap-4 pt-4">
-            <a
-              href="https://github.com/ThiaraFernandes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-
-            <a
-              href="https://linkedin.com/in/thiarafernandes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-
-            <a
-              href="mailto:thiararfernandes@gmail.com"
-              className="p-3 rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={20} />
-            </a>
-          </div>
         </div>
 
-        <div className="flex-shrink-0">
-          <div className="w-48 h-48 md:w-56 md:h-56 lg:w-72 lg:h-72 rounded-full overflow-hidden ring-4 ring-accent">
-            <img
-              src={profileImg}
-              alt="Thiara Fernandes"
-              width={288}
-              height={288}
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <p className="max-w-reading text-lead text-muted-foreground">
+          Desenvolvo produtos digitais que resolvem problemas reais: do levantamento de requisitos ao sistema
+          funcionando nas mãos do cliente.
+        </p>
+
+        <div className="flex flex-wrap gap-3">
+          <Button href="#projetos">Ver projetos</Button>
+          {resume ? (
+            <Button href={resume.href} variant="secondary" download>
+              Baixar currículo (PDF, {resume.size})
+            </Button>
+          ) : (
+            <Button href="#contato" variant="secondary">
+              Fale comigo
+            </Button>
+          )}
+        </div>
+
+        <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {proofs.map((proof) => (
+            <li key={proof} className="border-l-2 border-gold pl-3 font-medium leading-snug">
+              {proof}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <MapPin size={18} aria-hidden="true" />
+            Itaperuna / RJ — Brasil
+          </p>
+          <SocialLinks />
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="mx-auto w-full max-w-64 sm:max-w-72 lg:col-span-2 lg:max-w-sm">
+        <img
+          src={profileLarge}
+          srcSet={`${profileSmall} 384w, ${profileLarge} 768w`}
+          sizes="(min-width: 1024px) 24rem, 18rem"
+          alt="Retrato de Thiara Fernandes sorrindo"
+          width={768}
+          height={960}
+          className="aspect-[4/5] h-auto w-full rounded-3xl object-cover shadow-lift"
+        />
+      </div>
+    </Container>
+  </section>
+);
 
 export default HeroSection;

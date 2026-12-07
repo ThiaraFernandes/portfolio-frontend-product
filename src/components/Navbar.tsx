@@ -1,70 +1,118 @@
-import { useState } from "react";
-import { Menu, X, Code2, Workflow } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import Container from "@/components/base/Container";
+import useActiveSection from "@/hooks/useActiveSection";
+import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Sobre", href: "#sobre" },
-  { label: "Habilidades", href: "#habilidades" },
-  { label: "Projetos", href: "#projetos" },
-  { label: "Experiência", href: "#experiencia" },
-  { label: "Contato", href: "#contato" },
+  { label: "Sobre", id: "sobre" },
+  { label: "Habilidades", id: "habilidades" },
+  { label: "Projetos", id: "projetos" },
+  { label: "Experiência", id: "experiencia" },
+  { label: "Contato", id: "contato" },
 ];
+
+const sectionIds = links.map((link) => link.id);
+
+// Mesmo valor do breakpoint "lg" do Tailwind
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const active = useActiveSection(sectionIds);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const previousOverflow = document.body.style.overflow;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const handleResize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", handleResize);
+    };
+  }, [open]);
+
+  const renderLinks = (className: string) =>
+    links.map((link) => (
+      <li key={link.id}>
+        <a
+          href={`#${link.id}`}
+          onClick={close}
+          aria-current={active === link.id ? "true" : undefined}
+          className={cn(
+            "flex min-h-11 items-center border-b-2 border-transparent font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground aria-[current]:border-gold aria-[current]:text-primary",
+            className,
+          )}
+        >
+          {link.label}
+        </a>
+      </li>
+    ));
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 flex items-center justify-between h-16">
-        <a href="#" className="flex items-center gap-2" aria-label="Página inicial">
-          <Code2 size={20} className="text-foreground" />
-          <span className="text-primary">·</span>
-          <Workflow size={20} className="text-primary" />
-        </a>
-
-        {/* Menu Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {l.label}
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+          scrolled || open ? "border-border bg-background/95 shadow-soft backdrop-blur-sm" : "border-transparent bg-background",
+        )}
+      >
+        <nav aria-label="Principal">
+          <Container className="flex h-header items-center justify-between gap-4">
+            <a href="#" onClick={close} className="flex min-h-11 items-center gap-3">
+              <img src="/logo-orquidea.svg" alt="" width={45} height={36} className="h-9 w-auto" />
+              <span className="font-display text-xl font-semibold">Thiara Fernandes</span>
             </a>
-          ))}
-        </div>
 
-        {/* Botão Mobile */}
-        <button
-          className="md:hidden p-2"
-          onClick={() => setOpen(!open)}
-          aria-label="Abrir menu"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
+            <ul className="hidden items-center gap-2 lg:flex">{renderLinks("px-3")}</ul>
 
-      {/* Menu Mobile */}
-      {open && (
-        <div
-          id="mobile-menu"
-          className="md:hidden border-b border-border bg-background px-6 pb-4 space-y-3"
-        >
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+            <button
+              ref={toggleRef}
+              type="button"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg lg:hidden"
+              onClick={() => setOpen((value) => !value)}
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              {l.label}
-            </a>
-          ))}
-        </div>
-      )}
-    </nav>
+              {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+            </button>
+          </Container>
+
+          <div id="mobile-menu" hidden={!open} className="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-border bg-background lg:hidden">
+            <Container>
+              <ul className="flex flex-col gap-1 py-3">{renderLinks("text-lg")}</ul>
+            </Container>
+          </div>
+        </nav>
+      </header>
+
+      {open && <div className="fixed inset-0 z-40 bg-foreground/30 lg:hidden" onClick={close} aria-hidden="true" />}
+    </>
   );
 };
 

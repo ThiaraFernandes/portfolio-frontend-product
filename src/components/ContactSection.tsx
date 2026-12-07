@@ -1,48 +1,49 @@
-import { Mail, Github, Linkedin } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
+import Button from "@/components/base/Button";
+import Container from "@/components/base/Container";
+import SectionTitle from "@/components/base/SectionTitle";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/data/social";
 
-const ContactSection = () => {
-  return (
-    <section id="contato" className="section-padding bg-secondary/50">
-      <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Vamos <span className="gradient-text">conversar</span>?
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          Estou aberta a novas oportunidades em desenvolvimento front-end ou
-          análise de requisitos e produto, além de colaborações.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="mailto:thiararfernandes@gmail.com"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
-          >
-            <Mail size={18} />
-            thiararfernandes@gmail.com
-          </a>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/ThiaraFernandes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/in/thiarafernandes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border hover:border-primary hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-          </div>
-        </div>
+const ContactSection = () => (
+  <section id="contato" className="bg-secondary/50 py-section">
+    <Container className="flex flex-col items-center gap-6 text-center">
+      <SectionTitle highlight="conversar" suffix="?">
+        Vamos
+      </SectionTitle>
+
+      <p className="max-w-reading text-lead text-muted-foreground">
+        Tem um processo que ainda vive em planilhas e mensagens, ou uma vaga em front-end, requisitos ou produto? Me
+        escreva.
+      </p>
+
+      <a
+        href={`mailto:${EMAIL}`}
+        className="flex min-h-11 max-w-full items-center font-display text-h3 font-semibold text-primary underline decoration-gold decoration-2 underline-offset-8 [overflow-wrap:anywhere]"
+      >
+        {EMAIL}
+      </a>
+
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button href={`mailto:${EMAIL}`}>
+          <Mail size={18} aria-hidden="true" />
+          Enviar e-mail
+        </Button>
+        <Button href={LINKEDIN_URL} variant="secondary">
+          <Linkedin size={18} aria-hidden="true" />
+          Ver LinkedIn
+        </Button>
       </div>
-    </section>
-  );
-};
+
+      <a
+        href={GITHUB_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-primary"
+      >
+        Ver meu GitHub<span className="sr-only"> (abre em nova aba)</span>
+      </a>
+    </Container>
+  </section>
+);
 
 export default ContactSection;

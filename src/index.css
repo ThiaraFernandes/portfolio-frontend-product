@@ -1,49 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Tokens do projeto: paleta do logo Thicode, tipografia, espaçamento, raios e sombras */
   :root {
-    --background: 0 0% 99%;
-    --foreground: 220 15% 15%;
+    /* Cores (HSL) */
+    --background: 36 33% 97%;          /* #FAF8F5 off-white quente */
+    --foreground: 30 7% 17%;           /* #2E2B28 grafite quente */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
+    --card-foreground: 30 7% 17%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
-
-    --primary: 166 72% 40%;
+    --primary: 35 67% 31%;             /* #84581A bronze escuro: texto, links e botões */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 15% 25%;
+    --gold: 36 54% 49%;                /* #C08A39 dourado: só detalhes decorativos */
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 50%;
+    --secondary: 36 28% 93%;           /* #F2EEE8 seções alternadas e chips */
+    --secondary-foreground: 30 7% 17%;
 
-    --accent: 166 72% 95%;
-    --accent-foreground: 166 72% 25%;
+    --muted: 36 28% 93%;
+    --muted-foreground: 30 7% 37%;     /* #655E58 texto secundário */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 38 53% 90%;              /* #F3E9D8 */
+    --accent-foreground: 35 69% 25%;   /* #6C4714 */
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 166 72% 40%;
+    --border: 35 24% 86%;              /* #E4DDD3 */
+    --input: 31 9% 52%;                /* #90857A contorno de controles (3:1) */
+    --ring: 35 67% 31%;
 
+    /* Tipografia */
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --text-small: 0.875rem;
+    --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);
+    --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+    --text-h2: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+    --text-h1: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+
+    /* Espaçamento vertical de cada seção (a soma de duas fica entre 64 e 120px) */
+    --space-section: clamp(2rem, 0.5rem + 5vw, 3.75rem);
+    --header-height: 4rem;
+
+    /* Raios e sombras */
     --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --shadow-soft: 0 1px 2px hsl(30 7% 17% / 0.06), 0 4px 16px hsl(30 7% 17% / 0.05);
+    --shadow-lift: 0 2px 4px hsl(30 7% 17% / 0.07), 0 12px 32px hsl(30 7% 17% / 0.09);
   }
 }
 
@@ -57,16 +60,42 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-  }
-}
-
-@layer utilities {
-  .section-padding {
-    @apply px-6 md:px-12 lg:px-24 py-20 md:py-28;
+    @apply font-display font-semibold tracking-tight;
   }
 
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent;
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      transition: opacity 250ms ease-out, transform 250ms ease-out;
+    }
+
+    [data-reveal="hidden"] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
